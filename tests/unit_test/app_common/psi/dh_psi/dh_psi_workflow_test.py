@@ -390,13 +390,6 @@ class TestDhPSIWorkflow:
         peer_ctx.put(ReservedKey.IDENTITY_NAME, "private-site-alpha", private=False, sticky=False)
         fl_ctx.set_peer_context(peer_ctx)
         return fl_ctx
-        with patch("nvflare.app_common.psi.dh_psi.dh_psi_workflow.log_progress") as progress:
-            wf.run(wf.abort_signal)
-
-        assert [call.args[1] for call in progress.call_args_list] == [
-            "  Distributing encrypted intersection…",
-            "  Verifying intersection agreement…",
-        ]
 
     def test_run_stops_after_aborted_forward_pass(self):
         wf = DhPSIWorkFlow()
